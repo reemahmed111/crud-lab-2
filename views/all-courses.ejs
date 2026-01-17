@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Courses</title>
+</head>
+<body>
+  <%- include('navbar') %>
+  <h1>All Courses</h1>
+  <a href="/courses/new">Add New Course</a>
+
+  <% courses.forEach(course => { %>
+      <h2><%= course.title %></h2>
+      <p><b>Description:</b> <%= course.description %></p>
+      <p><b>Price:</b><%= course.price %></p>     <b><p>Instructor:</b> course.instructor.name %></p>
+ 
+      <a href="/courses/<%= course._id %>">View Details</a>
+      <a href="/courses/edit/<%= course._id %>">Edit</a>
+      <form action="/courses/delete/<%= course._id %>" method="POST">
+        <button type="submit">Delete</button>
+      </form>
+  <% }) %>
+</body>
+</html>

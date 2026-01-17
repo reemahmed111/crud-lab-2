@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit <%= course.title %></title>
+</head>
+<body>
+  <%- include('navbar') %>
+  <h1>Edit Course</h1>
+
+  <form action="/courses/update/<%= course._id %>" method="post">
+    <label>Title:</label>
+    <input type="text" name="title" value="<%= course.title %>" required>
+
+    <label>Description:</label>
+    <input type="text" name="description" value="<%= course.description %>">
+
+    <label>Price:</label>
+    <input type="number" name="price" value="<%= course.price %>">
+
+    <label>Instructor:</label>
+    <select name="instructor" required>
+      <% instructors.forEach(instructor => { %>
+        <option value="<%= instructor._id %>"><%= instructor.name %></option>
+      <% }) %>
+    </select>
+
+    <button type="submit">Update Course</button>
+  </form>
+
+  <a href="/courses/<%= course._id %>">Cancel</a>
+</body>
+</html>
